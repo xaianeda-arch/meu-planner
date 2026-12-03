@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4e7ef">
+<title>Meu Planner 🌷</title>
+<style>
+:root{--pink:#b56b91;--deep:#75445f;--pale:#f7edf3;--bg:#fffafd;--ink:#463743;--muted:#806f7b;--line:#eadce5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f8eef4,#fffafd 260px);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+main{max-width:620px;margin:auto;padding:16px 14px 40px}
+header{background:var(--pale);border:1px solid var(--line);border-radius:24px;padding:22px 20px;margin:4px 0 16px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--pink);font-weight:800}
+h1{margin:7px 0 4px;color:var(--deep);font-size:29px}header p{margin:0;color:var(--muted);font-size:14px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+nav button,.day{border:1px solid var(--line);background:#fff;border-radius:13px;padding:11px 8px;color:var(--deep);font-weight:700}
+nav button.active,.day.active{background:var(--pink);color:white;border-color:var(--pink)}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 5px 18px #75445f0c}
+h2{font-size:18px;color:var(--deep);margin:0 0 12px}h3{font-size:15px;color:var(--deep);margin:14px 0 8px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}
+.day{padding:9px 2px;font-size:12px}
+.progress{height:9px;background:#f0e7ed;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:var(--pink);width:0;transition:width .2s}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid #f3edf1;font-size:14px}
+.item:last-child{border:0}.item input{accent-color:var(--pink);width:18px;height:18px;margin:1px 0 0}
+small,.muted{color:var(--muted)}.hint{background:#fbf5f8;border-radius:13px;padding:12px;color:var(--muted);font-size:13px;line-height:1.45}
+button{cursor:pointer;font:inherit}.secondary{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--deep);font-weight:650}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.recipe{background:#fbf5f8;border-radius:14px;padding:12px;margin:9px 0;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">MEU ESPAÇO DE CUIDADO 🌷</div>
+ <h1>Minha rotina</h1>
+ <p>Alimentação • Movimento • Bem-estar</p>
+</header>
+<nav>
+ <button class="active" data-tab="rotina">Rotina</button>
+ <button data-tab="treinos">Treinos</button>
+ <button data-tab="compras">Compras</button>
+</nav>
+
+<section id="rotina">
+ <div class="panel">
+  <h2>Meu dia</h2>
+  <div class="days" id="days"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><strong id="dayTitle">Segunda-feira</strong><small id="progressText">0 itens marcados</small></div>
+  <div class="progress"><span id="progressBar"></span></div>
+  <h3>Alimentação</h3>
+  <div id="mealList"></div>
+  <h3 id="activityTitle">Atividade do dia</h3>
+  <div id="activityList"></div>
+  <div class="actions"><button class="secondary" id="resetDay">Desmarcar este dia</button></div>
+ </div>
+ <div class="panel">
+  <h2>Ideias para variar</h2>
+  <div class="recipe"><strong>Vitamina de banana</strong><br>Leite, banana e aveia. Bata até ficar cremosa.</div>
+  <div class="recipe"><strong>Vitamina de abacate</strong><br>Leite e abacate; bata e ajuste a textura ao seu gosto.</div>
+  <div class="recipe"><strong>Lanche simples</strong><br>Iogurte com aveia e fruta, ou pão com ovo/queijo.</div>
+  <p class="hint">As sugestões são flexíveis. Coma conforme sua fome e preferência; não precisa cumprir horários rígidos nem consumir tudo todos os dias.</p>
+ </div>
+</section>
+
+<section id="treinos" hidden>
+ <div class="panel">
+  <h2>Movimento em casa</h2>
+  <p class="muted">Sugestão leve para segunda, quarta e sexta. Comece devagar, com aquecimento e pausas. O descanso também faz parte.</p>
+  <div class="item"><span>1.</span><div><strong>Agachamento confortável</strong><br><small>Até 8 repetições, se estiver confortável.</small></div></div>
+  <div class="item"><span>2.</span><div><strong>Ponte de glúteos</strong><br><small>Até 10 repetições, sem forçar.</small></div></div>
+  <div class="item"><span>3.</span><div><strong>Flexão na parede</strong><br><small>Até 8 repetições.</small></div></div>
+  <div class="item"><span>4.</span><div><strong>Elevação de panturrilhas</strong><br><small>Até 10 repetições, segurando em uma cadeira firme.</small></div></div>
+  <p class="hint">Faça apenas o que for confortável, sem buscar exaustão. Pare se sentir dor, tontura ou mal-estar. Se estiver voltando após uma pausa, vale pedir orientação a um profissional ou adulto de confiança.</p>
+ </div>
+ <div class="panel">
+  <h2>Calendário semanal</h2>
+  <div class="item"><strong>Segunda</strong><span>Fortalecimento leve</span></div>
+  <div class="item"><strong>Terça</strong><span>Descanso</span></div>
+  <div class="item"><strong>Quarta</strong><span>Fortalecimento leve</span></div>
+  <div class="item"><strong>Quinta</strong><span>Descanso</span></div>
+  <div class="item"><strong>Sexta</strong><span>Fortalecimento leve</span></div>
+  <div class="item"><strong>Sábado</strong><span>Atividade leve se tiver vontade</span></div>
+  <div class="item"><strong>Domingo</strong><span>Descanso</span></div>
+ </div>
+</section>
+
+<section id="compras" hidden>
+ <div class="panel">
+  <h2>Lista de compras</h2>
+  <p class="muted">Marque o que já tem em casa ou precisa comprar.</p>
+  <div id="shoppingList"></div>
+  <div class="actions"><button class="secondary" id="clearShopping">Limpar marcações</button></div>
+ </div>
+</section>
+<footer>Seu ritmo, seu cuidado, sua saúde. 💗<br>Este planner é um apoio flexível, não uma dieta ou prescrição de exercícios.</footer>
+</main>
+<script>
+const weekdays=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const meals=['Café da manhã','Lanche da manhã, se sentir fome','Almoço','Café da tarde','Jantar','Ceia, se sentir fome','Beber água ao longo do dia'];
+const exercises=['Aquecimento leve','Agachamento confortável','Ponte de glúteos','Flexão na parede','Elevação de panturrilhas','Pausa e alongamento leve'];
+const products=['Banana','Abacate','Aveia','Amendoim','Pasta de amendoim','Ovos','Queijo','Leite','Iogurte','Frutas variadas','Arroz e feijão','Frango, carne ou peixe'];
+let state={checks:{},shopping:{}};
+try{state=Object.assign(state,JSON.parse(localStorage.getItem('meuPlannerState')||'{}'));}catch(e){}
+let selected=0;
+function save(){localStorage.setItem('meuPlannerState',JSON.stringify(state));}
+function key(s){return weekdays[selected]+'|'+s}
+function makeCheck(label,id,checked,onchange){
+ const div=document.createElement('label');div.className='item';
+ const input=document.createElement('input');input.type='checkbox';input.checked=!!checked;
+ input.addEventListener('change',()=>onchange(input.checked));
+ const span=document.createElement('span');span.textContent=label;
+ div.append(input,span);return div;
+}
+function renderDays(){
+ const box=document.getElementById('days');box.innerHTML='';
+ weekdays.forEach((d,i)=>{const b=document.createElement('button');b.className='day'+(selected===i?' active':'');b.textContent=d.slice(0,3);b.onclick=()=>{selected=i;render()};box.append(b)});
+}
+function renderRoutine(){
+ const isTraining=[0,2,4].includes(selected);
+ document.getElementById('dayTitle').textContent=weekdays[selected]+'-feira';
+ const ml=document.getElementById('mealList');ml.innerHTML='';
+ meals.forEach(m=>ml.append(makeCheck(m,key(m),state.checks[key(m)],v=>{state.checks[key(m)]=v;save();renderRoutine()})));
+ document.getElementById('activityTitle').textContent=isTraining?'Treino leve (opcional)':'Descanso e bem-estar';
+ const al=document.getElementById('activityList');al.innerHTML='';
+ const list=isTraining?exercises:['Fazer uma pausa','Alongar suavemente, se desejar','Respeitar meu descanso'];
+ list.forEach(m=>al.append(makeCheck(m,key(m),state.checks[key(m)],v=>{state.checks[key(m)]=v;save();renderRoutine()})));
+ const total=meals.length+list.length;
+ const count=[...meals,...list].filter(m=>state.checks[key(m)]).length;
+ document.getElementById('progressText').textContent=count+' de '+total+' itens marcados';
+ document.getElementById('progressBar').style.width=(count/total*100)+'%';
+}
+function renderShopping(){
+ const box=document.getElementById('shoppingList');box.innerHTML='';
+ products.forEach(p=>box.append(makeCheck(p,p, state.shopping[p],v=>{state.shopping[p]=v;save()})));
+}
+function render(){renderDays();renderRoutine();renderShopping()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+ ['rotina','treinos','compras'].forEach(t=>document.getElementById(t).hidden=t!==b.dataset.tab);
+}));
+document.getElementById('resetDay').onclick=()=>{[...meals,...exercises,'Fazer uma pausa','Alongar suavemente, se desejar','Respeitar meu descanso'].forEach(m=>delete state.checks[key(m)]);save();renderRoutine()};
+document.getElementById('clearShopping').onclick=()=>{state.shopping={};save();renderShopping()};
+render();
+</script>
+</body>
+</html>
